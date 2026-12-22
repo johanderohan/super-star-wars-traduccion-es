@@ -13,7 +13,7 @@ copia para aplicarlo. Se hace **desde el inglés** de la versión estadounidense
 
 ## Estado
 
-Última versión: **[v1.1 — signos de interrogación y tildes](../../releases/tag/v1.1)**. Estado: **en revisión**.
+Última versión: **[v1.2 — Colores y compatibilidad con Redux](../../releases/tag/v1.2)**. Estado: **en revisión**.
 
 | Parte | Estado |
 |---|---|
@@ -47,8 +47,8 @@ póster del título. Para entender la historia y jugar no hacen falta.
 
 ### Qué se ha comprobado
 
-Todo en **emulador** (snes9x mediante libretro; arranque, título, crawl y primer nivel también en
-bsnes). Con la ROM final se ha jugado desde un arranque en frío: logos, título, opciones y mando,
+Pruebas acumuladas en **emulador** (snes9x mediante libretro; arranque, título, crawl y primer nivel también en
+bsnes). En las pruebas anteriores se jugó desde un arranque en frío: logos, título, opciones y mando,
 frase de apertura, crawl, tarjeta de nivel, el nivel 1 hasta la zona de pozos, la muerte, «SEGUIR 03»
 y «FIN DEL JUEGO». Las escenas de historia, la selección de héroe y las fases siguientes se han visto
 ejecutando el **código real del juego** para pasar de nivel desde un estado de partida (no jugándolas):
@@ -67,6 +67,21 @@ asistencia de IA, **sin revisión humana independiente**. No se han probado las 
 ni japonesa.
 
 ## Cómo aplicar el parche
+
+### Cómo elegir el parche
+
+**Para la experiencia original**, aplica `super-star-wars-snes-es-v1.2.xdelta` directamente a la ROM USA de 1 MiB sin cabecera de copiador.
+
+**Para jugar con [Super Star Wars Redux 1.0 de BillyTime! Games](https://romhackplaza.org/romhacks/super-star-wars-redux-snes/)**, empieza con otra copia limpia de la misma ROM USA. Aplica primero **uno** de los IPS de Redux. Comprueba el MD5 del resultado de 1.572.864 bytes y aplica el XDELTA correspondiente de la tabla. No combines variantes ni apliques Redux después de traducir. Aunque las instrucciones de Redux mencionan BPS, el ZIP probado contiene tres IPS.
+
+| Base | IPS previo | Parche de castellano | MD5 antes de traducir | MD5 final |
+|---|---|---|---|---|
+| USA original | — | `super-star-wars-snes-es-v1.2.xdelta` | `ea840d3722f90dee824f5064e171e510` | `79fcd8485b13e49ff432a2d7c34a0afd` |
+| Redux normal | `Super Star Wars Redux.ips` | `super-star-wars-snes-es-v1.2-redux.xdelta` | `f07fef3ba857e97f8a378ab83fdc48c1` | `90dd58b702a2c8ba40d2d298efa6785a` |
+| Redux con regeneración de salud | `Super Star Wars Redux (Health Regen).ips` | `super-star-wars-snes-es-v1.2-redux-regen.xdelta` | `5f2e0a9b1770d2287c3c3a286a5297c5` | `7c3301799183b7765329048141d93a83` |
+| Redux con salto del Sandcrawler | `Super Star Wars Redux (Skip Sandccrawler Stages).ips` | `super-star-wars-snes-es-v1.2-redux-skip.xdelta` | `28b2749d9de153d2c8fb09aeffb482e4` | `b2ec52d0947eb805d71cb91d36988a7f` |
+
+### Aplicación sobre la ROM USA sin Redux
 
 1. Descarga el parche `.xdelta` de la sección **[Releases](../../releases)**.
 2. Consigue tu copia del juego en versión **USA** (la original, no «Rev 1» ni la europea). El parche solo
@@ -90,15 +105,30 @@ ni japonesa.
    el parche fallará o dará un resultado corrupto.
 4. Aplica el parche con una de estas herramientas:
    - **Windows**: [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases)
-   - **Linux / macOS**: `xdelta3 -d -s "Super Star Wars (USA).sfc" super-star-wars-snes-es-v1.1.xdelta "Super Star Wars (Castellano).sfc"`
+   - **Linux / macOS**: `xdelta3 -d -s "Super Star Wars (USA).sfc" super-star-wars-snes-es-v1.2.xdelta "Super Star Wars (Castellano).sfc"`
 5. Comprueba que la ROM resultante mide **2.097.152 bytes** (2 MiB) y que su MD5 es
-   **`a5d737a0c49f1594363bf916644e0c02`** (v1.1).
+   **`79fcd8485b13e49ff432a2d7c34a0afd`** (v1.2).
 6. Carga la ROM resultante en tu emulador o flashcart. **Necesitas un emulador o flashcart que admita
    ROM de 16 Mbit**: el parche amplía la ROM de 1 a 2 MiB para alojar los gráficos y textos nuevos.
 
-Aplica cada versión sobre la **ROM USA original**, no sobre una ROM ya traducida.
+Conserva una copia limpia del original. Si quieres usar Redux, sigue el orden de la tabla.
+
+### SHA-256 de los parches
+
+- `super-star-wars-snes-es-v1.2.xdelta` · `c8130af18f1315a163f1eab1d9f5a0dede490c409589c89dcac232cc3f38f54b`
+- `super-star-wars-snes-es-v1.2-redux.xdelta` · `d91feaeda30bd0c8d05d137fecf00b6f782549f6ceb702ab08946c9a66111968`
+- `super-star-wars-snes-es-v1.2-redux-regen.xdelta` · `8eb1bc1f67d4623066ac345877e12712d443458a160b6c17760c2e8531f84b8d`
+- `super-star-wars-snes-es-v1.2-redux-skip.xdelta` · `47bf308a31caa9e4718458bb57ae661d5fcf38025beb3ffd947578bba93c79da`
 
 ## Cambios por versión
+
+### v1.2 — Colores y compatibilidad con Redux
+
+- Se corrigen las letras verdes del título y de Opciones y la T de TIEMPO en el marcador.
+- Se conserva el logotipo de la tarjeta de nivel y se ajustan las tildes, la selección de héroe y los avisos del deslizador.
+- La traducción deja libre la zona que usa Redux 1.0. Se ofrecen tres parches opcionales para quienes ya usan esa modificación.
+
+Las cuatro variantes se han probado desde el arranque hasta el primer nivel en Snes9x y bsnes. En pruebas dirigidas de Snes9x se verificaron las vidas en Fácil, la recuperación de salud y el cambio de ruta del Sandcrawler. Quedan pendientes una partida completa y las pruebas en consola real.
 
 ### v1.1 — signos de interrogación y tildes
 
